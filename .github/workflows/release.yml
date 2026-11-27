@@ -1,0 +1,30 @@
+name: Release Chrome Extension
+
+on:
+  push:
+    tags:
+      - 'v*' # Runs whenever you push a tag like v1.0.0
+
+permissions:
+  contents: write # Allows GitHub Actions to create a Release
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # If you use npm/Vite/Webpack, uncomment these lines and zip 'dist/' instead of '.'
+      # - name: Setup Node & Build
+      #   run: |
+      #     npm ci
+      #     npm run build
+
+      - name: Zip extension files
+        run: zip -r my-extension.zip . -x "*.git*" "*.github*"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: my-extension.zip
