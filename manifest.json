@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "FB Comment Replier",
+  "version": "1.0",
+  "description": "Loads all comments on a Facebook post and replies to each one with their name tagged plus a custom message.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.facebook.com/*", "https://web.facebook.com/*"],
+  "action": { "default_popup": "popup.html", "default_title": "FB Comment Replier" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/*", "https://web.facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
